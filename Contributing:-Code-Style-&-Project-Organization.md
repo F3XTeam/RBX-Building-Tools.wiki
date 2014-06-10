@@ -9,6 +9,11 @@ Originally, the code for Building Tools was written according to the following f
 
 However, **all new code should be written strictly in PascalCase.** Old code in the above format will be migrated to PascalCase over time.
 
+  *  Code between parentheses should be padded by 1 space on each side (e.g. `AddNumbers( 5, 6 )`)
+  *  If possible (and not confusing), function arguments that don't require parentheses shouldn't be enclosed in parentheses (e.g. `print 'Hi!'`, `EatTable { Height = 5, Legs = 4 }`)
+  *  Single quotation marks should be used to define strings unless it makes more sense to use regular quotation marks (e.g. `print 'test'`)
+  *  Variables defined one after another should have their equal signs tabbed until they are at the same horizontal position
+
 # Project Organization
 The code in Building Tools falls under 3 categories:
 
