@@ -137,4 +137,28 @@ History record objects provided to `History:add(Record)` should be tables contai
 [If you look through the code in any tool script and search `startHistoryRecord`](https://github.com/F3XTeam/ROBLOX-Building-Tools/search?p=1&q=startHistoryRecord+%7C+finishHistoryRecord&utf8=%E2%9C%93), you'll see that each tool tends to have 2 functions (`startHistoryRecord`/`finishHistoryRecord`) dedicated to creating history records and committing them to `History:add(Record)`.
 
 ### Tool format
-TODO
+Tool scripts must be placed under the core script, disabled, and with the name "BT___Tool", where ___ is a PascalCase version of your tool's name. That same name must be added to the `tool_list` table in the core script for the tool script to be enabled.
+
+First, they must load in the core's environment by setting the current environment through setfenv(1, env) from _G.BTCoreEnv[Tool] once _G.BTCoreEnv[Tool].CoreReady is true (see any tool's code for an example).
+
+Then, it should add a table to the Tools table, with the key being the tool's ID/name. That table should have:
+
+Key       | Description
+--------- | -----------
+Color     | The BrickColor of the tool, which is used to determine the handle/UI button's color when equipped.
+Listeners | A table which must contain a function named `Equipped`, which handles the equipment of the tool. It must also contain a function named `Unequipped`, which handles the unequipment of the tool. The next table lists some other listeners that can be added to this table to capture mouse events (although this can be done from your own code by accessing the `Mouse` object directly, but using these listeners might make it easier so as to not deal with managing all the connections).
+
+Listener key | Required | Description
+------------ | -------- | -----------
+Equipped     | Yep      | Fires when the tool is equipped, should contain code to start up tool
+Unequipped   | Yep      | Fires when the tool is unequipped, should contain code to disable the tool and clean up after it
+KeyUp        | Nope     | Fires when a key is released. **Argument 1**: The key.
+Move         | Nope     | Fires when the mouse is moved.
+Button1Down  | Nope     | Fires when the left mouse button is pressed.
+Button1Up    | Nope     | Fires when the left mouse button is released.
+Button2Down  | Nope     | Fires when the right mouse button is pressed.
+Button2Up    | Nope     | Fires when the right mouse button is released.
+
+Ideally, any resources and functions that are used by the tool should be contained within its table as well. Once the tool has finished defining itself, a member named Loaded should be set to true.
+
+[See the code of any tool for examples](https://github.com/F3XTeam/ROBLOX-Building-Tools/tree/master/tools).
