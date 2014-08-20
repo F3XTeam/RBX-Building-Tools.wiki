@@ -1,5 +1,7 @@
 This doc provides quick info on parts of BT's API that may be of interest to developers working on new tools or extensions for Building Tools by F3X.
 
+The parts of the API not documented here are pretty well-documented using comments within the code, if you want to check those out. **If you need an example of how something works, try searching the codebase.**
+
 ## Table of Contents
   *  [Global objects](#global-objects)
      *  System: [Selection](#selection)
