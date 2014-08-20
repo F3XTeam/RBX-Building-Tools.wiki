@@ -4,6 +4,7 @@ This doc provides quick info on parts of BT's API that may be of interest to dev
   *  [Global objects](#global-objects)
      *  System: [Selection](#selection)
      *  System: [History](#history)
+     *  System: [ColorPicker](#colorpicker)
   *  [Notes](#notes)
      *  [History record format](#history-record-format)
 
@@ -38,7 +39,7 @@ Events:
 
 Methods:
   *  `Selection:find(Needle)` looks for BasePart `Needle` in the selection and returns its **key** (a number) in `Selection.Items`. If the item is **not** found in the selection, it returns `nil` instead.
-  *  `Selection:add(NewPart)` adds BasePart `NewPart` to the selection if it's selectable (which is determined by the global function `isSelectable`).
+  *  `Selection:add(NewPart)` adds BasePart `NewPart` to the selection if it's selectable (which is determined by the global function [`isSelectable`](#isSelectable)).
   *  `Selection:remove(Item)` removes BasePart `Item` from the selection if it's selected.
   *  `Selection:clear()` removes all selected items from the selection.
   *  `Selection:focus(NewFocus)` changes `Selection.Last` to `NewFocus` (see below for details on why it's useful).
@@ -56,8 +57,15 @@ Methods:
   *  `History:redo()` applies the next registered but undone change.
 
 
+### ColorPicker
+A system that provides a UI for color-picking.
+
+Methods:
+  *  `ColorPicker:start(Callback, InitialColor)` opens up a new color picker with the initial color set to Color3 `InitialColor`. Once a color is chosen, it fires the provided function `Callback` with 3 arguments: hue, saturation, and value. You can convert HSV to RGB (for use with Color3) using the function `_HSVToRGB(hue, saturation, value)`, which returns R, G, & B.
+
+
 ## Notes
-Some notes about specific details of certain things.
+Some notes on specific details of certain things.
 
 ### History record format
 History record objects provided to `History:add(Record)` should be tables containing the following things:
